@@ -1,6 +1,6 @@
 library(here)
 library(logger)
-
+library(jsonlite)
 
 # PATHS
 RAW_DIR        <- here("data", "raw")
@@ -9,6 +9,7 @@ RESULTS_DIR    <- here("results")
 LEXICON_DIR    <- here("lexicon.csv")
 LABELS_DIR     <- here("annotation", "labels.csv")
 LOG_FILE       <- here("pipeline.log")
+SOURCE_GREEK   <- here(RAW_DIR, "diorisis")
 
 # SET SEED
 SEED <- 42
