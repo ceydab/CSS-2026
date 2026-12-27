@@ -17,23 +17,22 @@ How are animals and proto-vegan ideas represented in Diorisis as a part of ancie
 Diorisis by Alan Turing Institute [https://figshare.com/articles/dataset/The_Diorisis_Ancient_Greek_Corpus/6187256/1]
 
 ## Methods
-
+We created a lexicon using llama-krikri-8b-instruct model. We have then used this lexicon to retrieve the connected passages and statistical information about how animals are mentioned in the diorisis.
 
 ## Repository structure
 
 ```text
 CSS-2026/
-├── README.md                    # sources, DOI, checksum, download date, scope note, decisions log
+├── README.md                   
 │
 ├── data/
-│   ├── raw/                     # Diorisis zip + unzipped XML, never edited
-│   └── processed/               # token table, works table, tagged passages (.rds)
+│   ├── raw/                     
+│   └── processed/               # token table, retrieved passages table
 │
 ├── lexicon/
 │   ├── seeds.csv                # hand-picked lemmas + group
 │   ├── llm_candidates.csv       # llm suggestions to analyze
 │   └── lexicon.csv              # final reviewed lexicon (lemma, group,meaning)
-│
 │
 ├── R/
 │   ├── config.R
@@ -43,7 +42,7 @@ CSS-2026/
 │   ├── 02_build_lexicon.R
 │   ├── 03_lex_stats.R
 │   ├── 04_retrieve_passages.R
-│   ├── 05_classify.R           
+│   ├── 05_cluster.R           
 │   ├── 06_analyze.R
 │
 ├── results/                     # tables and figures
@@ -58,6 +57,11 @@ Run the project in the order of script files from the root. Note: some of the co
 
 
 ## Limitations
+- Time and computational limitations were effective in lexicon creation. We scanned only some part of the texts with LLM to build the lexicon.
+
+- After LLM lexicon extraction, another step could be added. This step would check log likelihood and neighbors to enrich/test the lexicon.
+
+- Instead of clustering the passages, a classification algorithm could be used, if there was enough time for manual labeling of some passages for the model to be trained on.
 
 
 ## AI use
