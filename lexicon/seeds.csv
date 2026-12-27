@@ -1,0 +1,62 @@
+lemma,group,gloss,polysemy,note
+ζῷον,animals,"living being, animal",yes,also painted figure; 'living being' can include humans
+θήρ,animals,wild beast,no,poetic; θηρίον is the common prose word
+θηρίον,animals,"wild animal, beast",yes,also monster; used as an insult for savage people
+κτῆνος,animals,"domestic animal, beast of burden",no,plural often means cattle/livestock
+βοῦς,animals,"ox, cow",no,also central in sacrifice contexts
+πρόβατον,animals,"sheep, small livestock",no,
+αἴξ,animals,goat,no,
+ὗς,animals,"pig, swine",no,also appears as σῦς; check which form Diorisis uses
+ἵππος,animals,horse,no,
+κύων,animals,dog,no,also used as an insult
+λέων,animals,lion,no,very frequent in Homeric similes (figurative)
+ὄρνις,animals,bird,no,also bird omen
+ἰχθύς,animals,fish,no,
+ἄλογος,animals,"irrational, without reason",yes,key term in ἄλογα ζῷα; also means 'unreasonable' or 'unaccountable' in other contexts
+ἥμερος,domestication,"tame, cultivated, gentle",yes,"also describes plants, land and people"
+ἡμερόω,domestication,"to tame, civilize",yes,also used of people and plants
+ἄγριος,domestication,"wild, savage",yes,"also describes plants, land and people"
+κρέας,flesh_eating,"meat, flesh",no,
+σάρξ,flesh_eating,flesh,yes,"often body flesh, not food"
+σαρκοφαγία,flesh_eating,"flesh-eating, carnivorism",no,rare and late; check frequency
+κρεοφαγία,flesh_eating,meat-eating,no,rare; check frequency
+σαρκοφάγος,flesh_eating,flesh-eating,yes,often describes carnivorous animals; also means sarcophagus
+κρεοφάγος,flesh_eating,meat-eating,no,check frequency
+ἀλληλοφαγία,flesh_eating,"eating one another, cannibalism",no,often an analogy in abstention texts; verify spelling in LSJ and Diorisis
+ὄψον,flesh_eating,"relish, side dish, often fish",yes,"often means fish or any relish, not meat"
+κρεοπώλης,flesh_eating,butcher,no,spelling varies (κρεοπώλης / κρεωπώλης); check both
+κρεωπώλιον,flesh_eating,"meat market, butcher's shop",no,"a place, not a person; check frequency"
+θοίνη,flesh_eating,"feast, banquet",yes,not necessarily a meat meal
+ἐσθίω,flesh_eating,eat,yes,very frequent; use only in co-occurrence with animal or flesh terms
+θύω,sacrifice_killing,sacrifice,yes,"homonym: 'rush, rage'; sacrifice may not involve animals"
+θυσία,sacrifice_killing,sacrifice,no,includes non-animal offerings
+θῦμα,sacrifice_killing,"offering, sacrificial victim",no,
+ἱερεῖον,sacrifice_killing,"sacrificial victim, animal",no,
+ἑκατόμβη,sacrifice_killing,"hecatomb, large sacrifice",no,
+βουθυτέω,sacrifice_killing,sacrifice oxen,no,
+σφάζω,sacrifice_killing,"slaughter, cut the throat",no,also used of humans
+σφαγή,sacrifice_killing,"slaughter, sacrificial killing",no,also used of human killing
+μάγειρος,sacrifice_killing,"cook, butcher",yes,links sacrificial butchery and cooking
+κτείνω,sacrifice_killing,kill,yes,very frequent; mostly human killing; use only in co-occurrence
+ἔμψυχος,abstention,"ensouled, living",no,central to 'abstention from ensouled beings'
+ἀποχή,abstention,abstention,no,
+ἀναίμακτος,abstention,bloodless,no,as in bloodless offerings
+μετεμψύχωσις,abstention,transmigration of souls,no,rare and late; check frequency
+ἀπέχομαι,abstention,"abstain, keep away from",yes,key verb in abstention texts but very common in other senses
+ἁγνεύω,abstention,"to be pure, to abstain",yes,often takes a genitive of what is avoided
+ἁγνεία,abstention,purity,yes,
+καθαρός,abstention,"pure, clean",yes,very frequent
+φείδομαι,abstention,"spare, refrain from",yes,often means sparing an enemy
+ἀδικέω,abstention,"do wrong, act unjustly",yes,very frequent; tests the justice toward animals idea
+ἀδικία,abstention,injustice,yes,
+φιλανθρωπία,abstention,"kindness, humaneness",yes,extended to animals in Plutarch
+ἡμερότης,abstention,"gentleness, mildness",yes,
+γάλα,domestication,milk,no,
+τυρός,domestication,cheese,no,
+μέλι,domestication,honey,no,
+ᾠόν,domestication,egg,no,
+ἔριον,domestication,wool,no,
+δέρμα,domestication,"skin, hide",yes,also human skin
+θήρα,hunting,"hunt, hunting; game",yes,can also mean prey or a figurative chase
+θηράω,hunting,to hunt,yes,often figurative
+apokhḗ empsúkhōn,abstention, "abstinence from beings with a soul", no, specific

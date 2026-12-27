@@ -15,7 +15,7 @@ Lemmatize and tokenize the English translation with spaCy.
 Spot-check lemmatizer accuracy on about 100 sentences and record the error rate. Report it in the paper.
 
 Phase 2: Build the lexicon
-
+LSJ and Claude.
 Start with seed lemmas in four groups: animals, flesh and eating, sacrifice and killing, and abstention and soul kinship (the list from earlier).
 Expand it with PMI or log-likelihood collocations around the seeds and with embeddings (fastText on your lemmatized text).
 Review candidates manually and keep only valid ones.
