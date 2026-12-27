@@ -12,8 +12,12 @@ categories <- unique(lexicon$group)
 category_map <- setNames(lexicon$group, lexicon$lemma)
 
 sum_table <- rbindlist(lapply(1:820, function(i){
-  all_tokens <- unlist(item$toks$lemma, use.names = FALSE)
-  counts <- table(factor(group_map[all_tokens], levels = categories))
+  all_tokens <- unlist(diorisis_table[[i]]$toks$lemma, use.names = FALSE)
+  mapped <- category_map[all_tokens]
+
+  counts <- table(factor(mapped, levels = categories))
+  matched <- !is.na(mapped)
+
 
   book_id <- diorisis_table[[i]]$metadata$filename
   author <- diorisis_table[[i]]$metadata$author
@@ -26,6 +30,7 @@ sum_table <- rbindlist(lapply(1:820, function(i){
         author  = diorisis_table[[i]]$metadata$author,
         genre   = diorisis_table[[i]]$metadata$genre,
         tokens  = nrow(diorisis_table[[i]]$toks)
+        sentences = list(diorisis_table[[i]]$toks[matched])
       ),
       as.list(as.integer(counts)) |> setNames(categories)
     )
@@ -85,7 +90,7 @@ genre_long <- genre_stats |>
     values_to = "value"
   )
 
-genre_plot <-  ggplot(genre_long, aes(x = value, y = author, fill = category)) +
+genre_plot <-  ggplot(genre_long, aes(x = value, y = genre, fill = category)) +
   geom_bar(position="dodge", stat="identity") 
 
 ggsave(file.path(RESULTS_DIR,"lexicon_stats", "genre_plot.png"), plot = genre_plot, width = 6, height = 4, units = "in")
