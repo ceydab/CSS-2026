@@ -3,6 +3,7 @@ library(logger)
 library(jsonlite)
 library(quanteda)
 library(dplyr)
+library(ggplot2)
 # install.packages("tidyllm")
 library("tidyllm")
 # PATHS
