@@ -85,5 +85,68 @@ responses <- lapply(1:820, function(i) {
 })
 
 lexicon_df <- bind_rows(responses) |>
-  distinct(lemma, meaning, group)
+  distinct(lemma, group, .keep_all = TRUE)
 write.csv(lexicon_df, file.path(LEXICON_DIR, "llm_candidates.csv"), row.names = FALSE, fileEncoding = "UTF-8")
+
+
+#observe lexicon
+
+#categories
+unique(lexicon_df$group)
+
+rename_list_gen <- c("general_animal_terms",  "general_animal",  "general_animals", "general", "domestication, wild_animals", "domestication,wild_animals")
+rename_list_dom <- c("related_to_domestic_animals","vegan/vegetarian products", "vegetarian","vegan/vegetarian alternatives",
+  "vegan_products", "related_to_vegetarianism", "vegan_related" ,"vegetarian_ingredients", "vegetarian_dairy", "vegetarian_related", 
+  "vegetarian_associated", "vegetarian/vegan alternatives", "abstention, domestication", "abstention,flesh_eating", "domestication, abstention", 
+  "domestication, flesh_eating", "domestication,flesh_eating", "flesh_eating, domestication", "flesh_eating,domestication")
+rename_list_flesh <- c("flesh_eating, sacrifice_killing", "flesh_eating,sacrifice_killing","potential vegan term (context-dependent)",
+  "wild_animals (sea creatures)", "can be related to eating habits", "flesh_eating,abstention", "flesh_eating, abstention")
+rename_list_hunt <- c("hunting, wild_animals", "hunting,wild_animals","sacrifice_killing,wild_animals")
+rename_list_sacr <- c("sacrifice_killing, hunting", "sacrifice_killing, flesh_eating")
+
+lexicon_df$group <- case_when(
+  lexicon_df$group %in% rename_list_gen ~ "general_animal_term",
+  lexicon_df$group %in% rename_list_dom ~ "domestication",
+  lexicon_df$group %in% rename_list_flesh ~ "flesh_eating",
+  lexicon_df$group %in% rename_list_hunt ~ "hunting",
+  lexicon_df$group %in% rename_list_sacr ~ "sacrifice_killing",
+  .default = lexicon_df$group
+)
+
+log_info(sprintf("Number of categories: %s", length(unique(lexicon_df$group))))
+
+
+
+#DUPLICATE HANDLING
+
+#remove complete duplicates
+lexicon_df <- lexicon_df |>
+  distinct(lemma, group, .keep_all = TRUE)
+
+
+
+#lemma same, category different
+sum(duplicated(lexicon_df$lemma))
+df_duplicates <- lexicon_df %>%
+  mutate(orig_row = row_number()) %>%
+  add_count(lemma, name = "n_occurrences") %>%
+  filter(n_occurrences > 1) %>%
+  arrange(lemma)
+df_duplicates
+
+removables <- c(30,238,409,288,489,239,254,425,201,408,315,101,144,209,232, 430, 159,51,183,406,487,482,98,166,198,258,275,414,29,
+                34,38,132,436,427,360,416, 26,251,162,192,347,142,518,466,139,398,384,28,307,327,82,169,230,488,375,463,236,385,
+                308,410,323,88,106,207,455,40,405,300,85,517,394,128,426,189,249,39,110,147,442,54,74,79,255,103,211,346,273,
+                334,486,170,188,342,419,449,505,117,362,321,383,27,225,235,393,237,341,186)
+
+indices <- c(266,109,146)
+new_categories <- c("general_animal_term", "general_animal_term", "general_animal_term")
+
+
+lexicon_df <- lexicon_df %>%
+  mutate(group = replace(group, indices, new_categories)) %>%
+  slice(-removables)
+
+
+
+write.csv(lexicon_df, file.path(LEXICON_DIR, "lexicon.csv"), row.names = FALSE, fileEncoding = "UTF-8")

@@ -19,3 +19,6 @@ if (!file.exists(RAW_DIR)) { #download only if it doesnt exist
 stopifnot(unname(tools::md5sum(file.path(RAW_DIR, f$name))) == art$files[[1]]$computed_md5)
 
 unzip(file.path(RAW_DIR, f$name), exdir = file.path(RAW_DIR, "diorisis"))
+
+
+log_info(sprintf("Diorisis downloaded and saved."))

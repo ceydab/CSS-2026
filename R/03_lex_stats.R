@@ -18,12 +18,6 @@ sum_table <- rbindlist(lapply(1:820, function(i){
   counts <- table(factor(group_map[all_tokens], levels = categories))
   matched <- !is.na(mapped)
 
-
-  book_id <- diorisis_table[[i]]$metadata$filename
-  author <- diorisis_table[[i]]$metadata$author
-  genre <- diorisis_table[[i]]$metadata$genre
-  tokens <- nrows(diorisis_table[[i]]$toks)
-
   c(
       list(
         book_id = diorisis_table[[i]]$metadata$filename,

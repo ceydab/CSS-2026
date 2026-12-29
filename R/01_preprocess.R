@@ -49,7 +49,7 @@ diorisis_table <- imap(gr_files, function(path, idx) {
     parse_text(path)
   }, error = function(e) {
     log_error(sprintf("Error at index %d in file: %s", idx, path))
-    NULL #dont save this line to the table
+    NULL 
   })
 })
 
