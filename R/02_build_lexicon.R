@@ -148,5 +148,5 @@ lexicon_df <- lexicon_df %>%
   slice(-removables)
 
 
-
+log_info("Lexicon created.")
 write.csv(lexicon_df, file.path(LEXICON_DIR, "lexicon.csv"), row.names = FALSE, fileEncoding = "UTF-8")

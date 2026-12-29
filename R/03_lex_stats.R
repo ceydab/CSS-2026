@@ -14,8 +14,7 @@ category_map <- setNames(lexicon$group, lexicon$lemma)
 sum_table <- rbindlist(lapply(1:820, function(i){
   all_tokens <- unlist(diorisis_table[[i]]$toks$lemma, use.names = FALSE)
   mapped <- category_map[all_tokens]
-
-  counts <- table(factor(group_map[all_tokens], levels = categories))
+  counts <- table(factor(category_map[all_tokens], levels = categories))
   matched <- !is.na(mapped)
 
   c(
@@ -23,8 +22,8 @@ sum_table <- rbindlist(lapply(1:820, function(i){
         book_id = diorisis_table[[i]]$metadata$filename,
         author  = diorisis_table[[i]]$metadata$author,
         genre   = diorisis_table[[i]]$metadata$genre,
-        tokens  = nrow(diorisis_table[[i]]$toks)
-        sentences = list(diorisis_table[[i]]$toks[matched])
+        tokens  = nrow(diorisis_table[[i]]$toks),
+        sentences = list(diorisis_table[[i]]$toks$sentence_id[matched])
       ),
       as.list(as.integer(counts)) |> setNames(categories)
     )
