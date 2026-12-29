@@ -30,7 +30,7 @@ sum_table <- rbindlist(lapply(1:820, function(i){
 }), fill = TRUE)
 
 saveRDS(sum_table, file.path(PROCESSED_DIR, "sum_table.rds"))
-
+sum_table  <- readRDS(file.path(PROCESSED_DIR, "sum_table.rds"))
 
 author_table <- sum_table %>% 
               group_by(author) %>%
@@ -49,12 +49,14 @@ saveRDS(genre_table, file.path(PROCESSED_DIR, "genre_table.rds"))
 
 # perform proportion of category analysis
 author_stats <- author_table %>%
-                mutate(across(where(is.numeric) & !tokens, ~ (.x / tokens)*100 ))
+                mutate(across(where(is.numeric) & !tokens, ~ (.x / tokens)*100 ) %>%
+                mutate(author = reorder(author, abstention)))
 
 saveRDS(author_stats, file.path(RESULTS_DIR, "lexicon_stats", "author_stats.rds"))
 
 genre_stats <- genre_table %>%
-                mutate(across(where(is.numeric) & !tokens, ~ (.x / tokens)*100 ))
+                mutate(across(where(is.numeric) & !tokens, ~ (.x / tokens)*100 )%>%
+                mutate(genre = reorder(genre, abstention)))
 
 saveRDS(genre_stats, file.path(RESULTS_DIR,"lexicon_stats", "genre_stats.rds"))
                 
@@ -62,18 +64,12 @@ saveRDS(genre_stats, file.path(RESULTS_DIR,"lexicon_stats", "genre_stats.rds"))
 #create charts
 
 author_long <- author_stats |>
+  slice_max(abstention, n = 10, with_ties = FALSE) %>%
   pivot_longer(
     cols = -c(author, tokens),
     names_to = "category",
     values_to = "value"
   )
-
-author_plot <-  ggplot(author_long, aes(x = value, y = author, fill = category)) +
-  geom_bar(position="dodge", stat="identity") 
-
-ggsave(file.path(RESULTS_DIR,"lexicon_stats", "author_plot.png"), plot = author_plot, width = 6, height = 4, units = "in")
-
-
 
 
 genre_long <- genre_stats |>
@@ -83,7 +79,19 @@ genre_long <- genre_stats |>
     values_to = "value"
   )
 
+
+
+author_plot <-  ggplot(author_long, aes(x = value, y = author, fill = category)) +
+  geom_bar(position="dodge", stat="identity")  + 
+  labs(x = "Occurrence (%)" , y = "Author", fill = "Category", title = "Occurrences of Each Lexicon Category Across Authors", name = "Category") +
+  theme(legend.key.size = unit(0.2, "cm"), legend.title = element_text(size = 8), legend.text = element_text(size = 8))
+ggsave(file.path(RESULTS_DIR,"lexicon_stats", "author_plot.png"), plot = author_plot, width = 6, height = 4, units = "in")
+
+
 genre_plot <-  ggplot(genre_long, aes(x = value, y = genre, fill = category)) +
-  geom_bar(position="dodge", stat="identity") 
+  geom_bar(position="dodge", stat="identity", aes(group = category))  + 
+  labs(x = "Occurrence (%)" , y = "Genre", fill = "Category", title = "Occurrences of Each Lexicon Category Across Genres", name = "Category") +
+  theme(legend.key.size = unit(0.2, "cm"), legend.title = element_text(size = 8), legend.text = element_text(size = 8))
+
 
 ggsave(file.path(RESULTS_DIR,"lexicon_stats", "genre_plot.png"), plot = genre_plot, width = 6, height = 4, units = "in")
