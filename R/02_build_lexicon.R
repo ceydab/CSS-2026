@@ -76,14 +76,13 @@ lexicon_schema <- tidyllm_schema(
 
 responses <- lapply(1:820, function(i) {
   tryCatch({
-    response <- ollama_chat(prompts[[i]], .model = "ilsp/llama-krikri-8b-instruct", .json_schema = lexicon_schema, .timeout = 300) 
+    response <- ollama_chat(prompts[[i]], .model = "ilsp/llama-krikri-8b-instruct", .json_schema = lexicon_schema, .timeout = 180, .max_tries = 1) 
     as.data.frame(get_reply_data(response)$entries)
       }, error = function(e) {
     message(sprintf("Error on item %d: %s", i, conditionMessage(e)))
     NULL
   })
 })
-
 
 lexicon_df <- bind_rows(responses) |>
   distinct(lemma, meaning, group)

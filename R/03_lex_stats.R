@@ -15,7 +15,7 @@ sum_table <- rbindlist(lapply(1:820, function(i){
   all_tokens <- unlist(diorisis_table[[i]]$toks$lemma, use.names = FALSE)
   mapped <- category_map[all_tokens]
 
-  counts <- table(factor(mapped, levels = categories))
+  counts <- table(factor(group_map[all_tokens], levels = categories))
   matched <- !is.na(mapped)
 
 
