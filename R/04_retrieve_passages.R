@@ -31,7 +31,7 @@ log_info("Sentence range list created. ")
 #lemma <- sentence_tuple[[1]] for book1
 #sentenceforsentenceidi<-   sentence_tuple[[1]][[as.character(i)]]
 
-retrieval_sample <- rbindlist(lapply(1:2, function(i){
+retrieved_passages <- rbindlist(lapply(1:2, function(i){
   
   passages <- rbindlist(lapply(1:length(sentence_range[[i]]), function(k){
     sentence_id <- sentence_range[[i]][[k]][[1]]
@@ -53,5 +53,7 @@ retrieval_sample <- rbindlist(lapply(1:2, function(i){
 
   }), fill = TRUE)
 }), fill = TRUE)
-
 log_info("Passage extraction completed.")
+
+saveRDS(retrieved_passages, file.path(PROCESSED_DIR, "retrieved_passages.rds"))
+log_info("File saved.")
