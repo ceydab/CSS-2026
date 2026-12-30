@@ -2,18 +2,19 @@ source(here::here("R", "config.R"))
 source(here("R", "utils.R"))
 diorisis_table  <- readRDS(file.path(PROCESSED_DIR, "diorisis.rds"))
 
+keep_pos <- c("noun", "verb", "adjective")
 sentence_tuple <- lapply(1:820, function(i) {
-  sentence_ids <- diorisis_table[[i]]$toks$sentence_id
-  lemmas <- diorisis_table[[i]]$toks$lemma
-  split(lemmas, factor(sentence_ids, levels = unique(sentence_ids)))
+  item <- diorisis_table[[i]]$toks
+  item <- item[item$pos %in% keep_pos,]
+  pos <- item$pos
+
+  split(item$lemma, factor(item$sentence_id, levels = unique(item$sentence_id)))
 })
-length(sentence_tuple[[1]])
 
 sum_table  <- readRDS(file.path(PROCESSED_DIR, "sum_table.rds"))
 # obtain sentence ranges to extract as passages
 
 sentences <- sum_table$sentences
-paste(as.character(sentence_range[[1]][[1]]), collapse = "-")
 
 #FAKE
 list1<-list(list(1,10),list(5,6))
@@ -37,7 +38,7 @@ retrieved_passages <- rbindlist(lapply(1:2, function(i){
     sentence_id <- sentence_range[[i]][[k]][[1]]
     passage <- ""
     while (sentence_id <= sentence_range[[i]][[k]][[2]]){
-        passage <- paste0(passage,paste0(sentence_tuple[[i]][[as.character(sentence_id)]], collapse = " "), ". ")
+        passage <- paste0(passage,paste0(sentence_tuple[[i]][[as.character(sentence_id)]], collapse = " "))
         sentence_id <- sentence_id+1
     }
     c(
