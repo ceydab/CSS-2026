@@ -21,7 +21,7 @@ list2<-list(list(6,7))
 sentence_range <- c(list(book1=list1, book2=list2))
 
 
-
+log_info("Sentence range list created. ")
 #create retrieval passages table, book_id, passage_id, sentence_range, passage
 #GUIDE
 #book <- sentence_range[[i]]
@@ -54,3 +54,4 @@ retrieval_sample <- rbindlist(lapply(1:2, function(i){
   }), fill = TRUE)
 }), fill = TRUE)
 
+log_info("Passage extraction completed.")
