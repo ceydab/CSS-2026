@@ -1,10 +1,8 @@
 source(here::here("R", "config.R"))
 source(here::here("R", "utils.R"))
 
-lexicon <- read.csv(file.path(LEXICON_DIR, "lexicon.csv"))
+lexicon <- read.csv(LEXICON_FILE)
 diorisis_table  <- readRDS(file.path(PROCESSED_DIR, "diorisis.rds"))
-
-
 
 
 # Create tables with category counts. A general table, a table grouped by authors, a table grouped by genre.
