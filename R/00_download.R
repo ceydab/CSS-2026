@@ -1,5 +1,4 @@
 source(here::here("R", "config.R"))
-source(here("R", "utils.R"))
 
 library(httr2)
 

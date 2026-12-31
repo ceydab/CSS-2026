@@ -1,5 +1,4 @@
 source(here::here("R", "config.R"))
-source(here::here("R", "utils.R"))
 
 passages<- readRDS(file.path(PROCESSED_DIR, "retrieved_passages.rds"))
 

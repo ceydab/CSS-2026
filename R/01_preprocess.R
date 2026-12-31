@@ -1,5 +1,4 @@
 source(here::here("R", "config.R"))
-source(here::here("R", "utils.R"))
 library(xml2)
 library(tibble)
 library(tidyverse)
