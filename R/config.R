@@ -19,7 +19,6 @@ RAW_DIR        <- here("data", "raw")
 PROCESSED_DIR  <- here("data", "processed")
 RESULTS_DIR    <- here("results")
 LEXICON_DIR    <- here("lexicon")
-LEXICON_FILE    <- here("lexicon", "lexicon.csv")
 LOG_FILE       <- here("pipeline.log")
 SOURCE_GREEK   <- here(RAW_DIR, "diorisis")
 

@@ -4,11 +4,7 @@ source(here::here("R", "utils.R"))
 passages<- readRDS(file.path(PROCESSED_DIR, "retrieved_passages.rds"))
 
 corp <- corpus(passages, text_field = "passage", docid_field = "passage_id")
-
-toks <- corp |>
-  tokens(remove_punct = TRUE, remove_numbers = TRUE) |>
-  tokens_select(min_nchar = 2)
-
+toks <- tokens(corp) 
 
 passage_dfm <- dfm(toks) |>
   dfm_trim(min_termfreq = 1, min_docfreq = 0.2

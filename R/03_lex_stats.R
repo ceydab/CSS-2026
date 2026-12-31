@@ -1,7 +1,7 @@
 source(here::here("R", "config.R"))
 source(here::here("R", "utils.R"))
 
-lexicon <- read.csv(LEXICON_FILE)
+lexicon <- read.csv(file.path(LEXICON_DIR, "lexicon.csv"))
 diorisis_table  <- readRDS(file.path(PROCESSED_DIR, "diorisis.rds"))
 
 
