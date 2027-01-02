@@ -1,18 +1,18 @@
 install.packages("e1071")
 install.packages("cluster")
 install.packages("factoextra")
+install.packages("clusterSim")
 
-library(e1071)
-library(cluster)
-library(factoextra)
+
 
 library(Matrix)
 library(irlba)
-
-
-
-install.packages("clusterSim")
+library(cluster)
 library(clusterSim)
+library(e1071)
+library(factoextra)
+
+
 
 #following https://www.geeksforgeeks.org/r-language/fuzzy-clustering-in-r/
 
@@ -27,18 +27,18 @@ log_info(sprintf("Number of words: %s ", dim(dtm)[2]))
 X <- sparseMatrix(i = dtm$i, j = dtm$j, x = dtm$v,
                   dims = dim(dtm), dimnames = dimnames(dtm))
 
-d <- 10 
+d <- 9
 s <- irlba(X, nv = d) #find d strongest word patterns
 Z <- s$u %*% diag(s$d) #weigh each pattern
 Z <- Z / sqrt(rowSums(Z^2)) #avg
 
 
-#check ideal class no
-gap_stat <- clusGap(Z, FUN = kmeans, nstart = 25,
-                    K.max = 10, B = 50)
-print(gap_stat)
-fviz_gap_stat(gap_stat)
-#curving stops at 7ish. 
+#check ideal class no for kmeans
+# gap_stat <- clusGap(Z, FUN = kmeans, nstart = 25,
+#                     K.max = 10, B = 50)
+# print(gap_stat)
+# fviz_gap_stat(gap_stat)
+#curving stops at 4-7. DB lowest at lower values.
 
 
 
@@ -51,13 +51,10 @@ initial_centers <- result$centers
 final_centers <- t(result$centers)
 cluster_membership <- as.data.frame(result$membership)
 passages <- cbind(passages, cluster_membership)
-
-
-
+ 
 
 db_index <- index.DB(Z, result$cluster, centrotypes = "centroids")
-print(db_index$DB)
+log_info(sprintf("Davies Bouldin Index: %s",db_index$DB))
 
 
-clusplot(passages, result$cluster, color = TRUE, shade = TRUE, labels = 2, lines = 0)
-
+saveRDS(passages, file.path(RESULTS_DIR,"cluster_stats", "cmeans.RDS"))
