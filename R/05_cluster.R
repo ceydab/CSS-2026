@@ -1,19 +1,63 @@
+install.packages("e1071")
+install.packages("cluster")
+install.packages("factoextra")
+
+library(e1071)
+library(cluster)
+library(factoextra)
+
+library(Matrix)
+library(irlba)
+
+
+
+install.packages("clusterSim")
+library(clusterSim)
+
+#following https://www.geeksforgeeks.org/r-language/fuzzy-clustering-in-r/
+
 source(here::here("R", "config.R"))
 
 passages<- readRDS(file.path(PROCESSED_DIR, "retrieved_passages.rds"))
+dtm <- DocumentTermMatrix(VCorpus(VectorSource(passages$passage)),
+         control = list(removePunctuation = TRUE, stopwords = TRUE, weighting = weightTfIdf))
 
-corp <- corpus(passages, text_field = "passage", docid_field = "passage_id")
-toks <- tokens(corp) 
+log_info(sprintf("Number of words: %s ", dim(dtm)[2]))                                  
 
-passage_dfm <- dfm(toks) |>
-  dfm_trim(min_termfreq = 1, min_docfreq = 0.2
-           )
+X <- sparseMatrix(i = dtm$i, j = dtm$j, x = dtm$v,
+                  dims = dim(dtm), dimnames = dimnames(dtm))
 
-passage_dfm <- passage_dfm[ntoken(passage_dfm) > 0, ]
+d <- 10 
+s <- irlba(X, nv = d) #find d strongest word patterns
+Z <- s$u %*% diag(s$d) #weigh each pattern
+Z <- Z / sqrt(rowSums(Z^2)) #avg
 
-dtm <- convert(passage_dfm, to = "topicmodels")
 
-lda.model <- LDA(dtm, k = 2, control = list(seed = SEED))
+#check ideal class no
+gap_stat <- clusGap(Z, FUN = kmeans, nstart = 25,
+                    K.max = 10, B = 50)
+print(gap_stat)
+fviz_gap_stat(gap_stat)
+#curving stops at 7ish. 
 
-terms(lda.model, 5)                 # top words per topic
-topic_mix <- posterior(lda.model)$topics   # soft membership per passage
+
+
+n_cluster <-5
+m <- 1.8
+result <- cmeans(Z, centers = n_cluster, m = m)
+
+fuzzy_membership_matrix <- result$membership
+initial_centers <- result$centers
+final_centers <- t(result$centers)
+cluster_membership <- as.data.frame(result$membership)
+passages <- cbind(passages, cluster_membership)
+
+
+
+
+db_index <- index.DB(Z, result$cluster, centrotypes = "centroids")
+print(db_index$DB)
+
+
+clusplot(passages, result$cluster, color = TRUE, shade = TRUE, labels = 2, lines = 0)
+
